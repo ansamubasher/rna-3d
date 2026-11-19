@@ -1,0 +1,23 @@
+{
+  "id": "alizehadeel/rnapro-score",
+  "title": "rnapro-score",
+  "code_file": "rnapro_score.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [
+    "alizehadeel/rnapro-run",
+    "alizehadeel/rnapro-run-selector",
+    "alizehadeel/rnapro-run-john-plain",
+    "alizehadeel/rnapro-run-selector-plain",
+    "alizehadeel/rnapro-run-john-plain-rest",
+    "alizehadeel/rnapro-run-selector-plain-rest",
+    "alizehadeel/rnapro-run-native",
+    "alizehadeel/rnapro-inputs",
+    "alizehadeel/build-features"
+  ]
+}

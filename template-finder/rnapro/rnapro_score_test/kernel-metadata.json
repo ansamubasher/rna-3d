@@ -1,0 +1,18 @@
+{
+  "id": "alizehadeel/rnapro-score-test",
+  "title": "rnapro-score-test",
+  "code_file": "rnapro_score_test.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [
+    "alizehadeel/rnapro-run-john-test",
+    "alizehadeel/rnapro-run-selector-test",
+    "alizehadeel/rnapro-inputs-test",
+    "alizehadeel/build-features"
+  ]
+}

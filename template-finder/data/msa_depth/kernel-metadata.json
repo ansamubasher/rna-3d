@@ -1,0 +1,13 @@
+{
+  "id": "alizehadeel/msa-depth",
+  "title": "msa-depth",
+  "code_file": "msa_depth.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": false,
+  "dataset_sources": [],
+  "competition_sources": ["stanford-rna-3d-folding"],
+  "kernel_sources": ["alizehadeel/build-features"]
+}

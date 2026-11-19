@@ -1,0 +1,18 @@
+{
+  "id": "alizehadeel/rnapro-run-john-test",
+  "title": "rnapro-run-john-test",
+  "code_file": "rnapro_run_john_test.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [
+    "alizehadeel/rnapro-inputs-test"
+  ],
+  "model_sources": [
+    "shujun717/ribonanzanet2/pyTorch/alpha/1"
+  ]
+}

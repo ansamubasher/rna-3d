@@ -1,0 +1,13 @@
+{
+  "id": "alizehadeel/riboseek-scores",
+  "title": "riboseek-scores",
+  "code_file": "riboseek_scores.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": false,
+  "dataset_sources": ["alizehadeel/riboseek-tokens"],
+  "competition_sources": [],
+  "kernel_sources": ["alizehadeel/riboseek-tokens-oof", "alizehadeel/crossfit-towers", "alizehadeel/label-check", "alizehadeel/build-features"]
+}

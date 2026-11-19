@@ -1,0 +1,14 @@
+{
+  "id": "alizehadeel/method3-embed",
+  "title": "method3-embed",
+  "code_file": "method3_embed.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": ["theoviel/rnapro-src"],
+  "competition_sources": [],
+  "kernel_sources": ["alizehadeel/dataprep", "alizehadeel/build-features"],
+  "model_sources": ["shujun717/ribonanzanet2/PyTorch/alpha/1"]
+}

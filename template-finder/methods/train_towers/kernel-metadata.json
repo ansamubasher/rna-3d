@@ -1,0 +1,13 @@
+{
+  "id": "alizehadeel/train-towers",
+  "title": "train-towers",
+  "code_file": "train_towers.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": false,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": ["alizehadeel/build-features", "alizehadeel/label-check"]
+}

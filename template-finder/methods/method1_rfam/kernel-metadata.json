@@ -1,0 +1,13 @@
+{
+  "id": "alizehadeel/method1-rfam",
+  "title": "method1-rfam",
+  "code_file": "method1_rfam.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": ["alizehadeel/dataprep", "alizehadeel/build-features", "alizehadeel/method4-scores"]
+}

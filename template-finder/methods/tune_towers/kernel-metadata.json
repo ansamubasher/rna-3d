@@ -1,0 +1,13 @@
+{
+  "id": "alizehadeel/tune-towers",
+  "title": "tune-towers",
+  "code_file": "tune_towers.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": false,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": ["alizehadeel/build-features", "alizehadeel/label-check"]
+}

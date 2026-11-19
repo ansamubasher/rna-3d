@@ -1,0 +1,13 @@
+{
+  "id": "alizehadeel/riboseek-tokens-oof",
+  "title": "riboseek-tokens-oof",
+  "code_file": "riboseek_tokens.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": false,
+  "dataset_sources": ["alizehadeel/riboseek-tokens"],
+  "competition_sources": [],
+  "kernel_sources": ["alizehadeel/crossfit-towers"]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "alizehadeel/selector-v5",
+  "title": "selector-v5",
+  "code_file": "selector_v5.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": false,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [
+    "alizehadeel/crossfit-towers",
+    "alizehadeel/mmseqs-baseline",
+    "alizehadeel/john-search",
+    "alizehadeel/label-check",
+    "alizehadeel/build-features",
+    "alizehadeel/build-msa-features",
+    "alizehadeel/method3-embed",
+    "alizehadeel/method4-scores",
+    "alizehadeel/method1-rfam",
+    "alizehadeel/method2-scores",
+    "alizehadeel/method5-scores",
+    "alizehadeel/dataprep",
+    "alizehadeel/riboseek-scores"
+  ]
+}

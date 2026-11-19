@@ -1,0 +1,13 @@
+{
+  "id": "alizehadeel/selector-v2",
+  "title": "selector-v2",
+  "code_file": "selector_v2.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": false,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": ["alizehadeel/crossfit-towers", "alizehadeel/mmseqs-baseline", "alizehadeel/john-search", "alizehadeel/label-check", "alizehadeel/build-features", "alizehadeel/build-msa-features"]
+}

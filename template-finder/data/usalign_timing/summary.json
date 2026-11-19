@@ -1,0 +1,31 @@
+{
+  "usalign_commit": "97325d3aad852f8a4407649f25e697bbaa17e186",
+  "cpu_cores": 4,
+  "chains_total": 1884,
+  "chains_train": 1549,
+  "chains_val_test": 335,
+  "pairs_timed": 200,
+  "sec_per_pair_tab_mean": 0.1752900138300032,
+  "sec_per_pair_tab_median": 0.17815890200000695,
+  "sec_per_pair_full_mean": 0.01749239653499899,
+  "sec_per_pair_full_median": 0.010112841000022854,
+  "dir_mode_chains": 40,
+  "dir_mode_result_lines": 780,
+  "dir_mode_sec": 18.856863656999963,
+  "dir_mode_sec_per_result": 0.02417546622692303,
+  "pair_counts": {
+    "all_vs_all": 1773786,
+    "train_vs_train": 1198926,
+    "val_test_vs_train": 518915
+  },
+  "est_hours_one_core_full_output": {
+    "all_vs_all": 8.618824466730477,
+    "train_vs_train": 5.825580280033388,
+    "val_test_vs_train": 2.521407485544167
+  },
+  "est_hours_all_cores_full_output": {
+    "all_vs_all": 2.154706116682619,
+    "train_vs_train": 1.456395070008347,
+    "val_test_vs_train": 0.6303518713860418
+  }
+}

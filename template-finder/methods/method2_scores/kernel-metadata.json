@@ -1,0 +1,13 @@
+{
+  "id": "alizehadeel/method2-scores",
+  "title": "method2-scores",
+  "code_file": "method2_scores.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": false,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": ["alizehadeel/dataprep", "alizehadeel/build-features", "alizehadeel/method1-rfam", "alizehadeel/method4-scores"]
+}
