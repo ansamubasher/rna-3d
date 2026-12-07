@@ -37,6 +37,9 @@ export interface Results {
   ssTool: string | null;
 }
 
+/** A test RNA with real RNAPro results (the only sequences the site accepts). */
+export interface TestRna { id: string; sequence: string; length: number }
+
 export interface ChatMessage { id: number; role: "user" | "assistant"; content: string; createdAt: string }
 
 export class ApiError extends Error {
@@ -61,6 +64,7 @@ export const api = {
   config: () => call<{ mode: "demo" | "hybrid"; maxLength: number; minLength: number; stages: string[]; libraryChains: number; chatModel: string }>("/api/config"),
   submit: (sequence: string, dotBracket: string | null, name: string | null) =>
     call<{ jobId: string }>("/api/jobs", { method: "POST", body: JSON.stringify({ sequence, dotBracket, name }) }),
+  testRnas: () => call<TestRna[]>("/api/test-rnas"),
   jobs: (q = "") => call<Job[]>(`/api/jobs?q=${encodeURIComponent(q)}`),
   job: (id: string) => call<Job>(`/api/jobs/${encodeURIComponent(id)}`),
   results: (id: string) => call<Results>(`/api/jobs/${encodeURIComponent(id)}/results`),

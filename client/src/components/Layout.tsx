@@ -44,8 +44,8 @@ export function Layout() {
         <NavLink to="/about" className={({ isActive }) => `nav-item${isActive ? " active" : ""}`}><Icon name="info" /> <span>How predictions work</span></NavLink>
         <div className="sidebar-foot">
           {mode === "hybrid"
-            ? <><strong>Real pipeline.</strong> ViennaRNA, john search and the gRNAde validation engine run live. 3D models are real RNAPro outputs for the 141 test RNAs and a demo builder otherwise. See <NavLink to="/about">how it works</NavLink>.</>
-            : <><strong>Demo mode.</strong> Models come from a coarse built-in builder, not RNAPro. See <NavLink to="/about">how it works</NavLink>.</>}
+            ? <><strong>Real results only.</strong> The 141 test RNAs with RNAPro structures from GPU runs, scored live by the gRNAde validation engine. See <NavLink to="/about">how it works</NavLink>.</>
+            : <><strong>Pipeline not found.</strong> The validation engine's Python is missing, so no predictions can run. See <NavLink to="/about">how it works</NavLink>.</>}
         </div>
       </aside>
       <div className="main">

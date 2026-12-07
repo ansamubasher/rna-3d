@@ -5,7 +5,7 @@ try { process.loadEnvFile(path.resolve(process.cwd(), ".env")); } catch { /* no 
 import express from "express";
 import { db } from "./db.js";
 import { cleanSequence, validateInput, MAX_LENGTH, MIN_LENGTH } from "./structure.js";
-import { createJob, resumeUnfinished, STAGES, DEMO_THRESHOLDS } from "./pipeline.js";
+import { createJob, resumeUnfinished, STAGES } from "./pipeline.js";
 import { librarySize } from "./templates.js";
 import { bridgeAvailable } from "./bridge.js";
 import { findTestRna, testRnas } from "./testset.js";
@@ -25,7 +25,7 @@ const jobSummary = (j: any) => ({
 const getJob = (id: string) => db.prepare("SELECT j.*, t.name, t.sequence, t.sequence_length, t.input_dot_bracket FROM job j JOIN target_rna t USING (target_id) WHERE job_id=?").get(id) as any;
 
 app.get("/api/config", (_req, res) => {
-  res.json({ mode: bridgeAvailable() ? "hybrid" : "demo", maxLength: MAX_LENGTH, minLength: MIN_LENGTH, stages: STAGES, thresholds: DEMO_THRESHOLDS, libraryChains: librarySize(), chatModel: process.env.CHAT_MODEL ?? "claude-opus-5-5" });
+  res.json({ mode: bridgeAvailable() ? "hybrid" : "demo", maxLength: MAX_LENGTH, minLength: MIN_LENGTH, stages: STAGES, libraryChains: librarySize(), chatModel: process.env.CHAT_MODEL ?? "claude-opus-5-5" });
 });
 
 app.post("/api/jobs", (req, res) => {

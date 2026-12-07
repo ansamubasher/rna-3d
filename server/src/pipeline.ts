@@ -13,10 +13,8 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { db, now, MODELS_DIR } from "./db.js";
-import { fold } from "./fold.js";
 import { validateInput, parseElements, gcContent, pairTable } from "./structure.js";
 import { searchTemplates, hitFromChain, type TemplateHit } from "./templates.js";
-import { buildModel, scoreModel, toPdb, rankByPerplexity } from "./model3d.js";
 import { bridgeAvailable, py } from "./bridge.js";
 
 export const STAGES = [
@@ -29,9 +27,6 @@ export const STAGES = [
 ] as const;
 
 export const N_MODELS = 5;
-// Demo confidence thresholds on the top model's (demo) perplexity.
-// The real engine's thresholds (confidence_thresholds.json) are fitted on gRNAde perplexities of CASP15 models.
-export const DEMO_THRESHOLDS = { high: 2.1, medium: 2.45 };
 const STAGE_DELAY = Number(process.env.DEMO_STAGE_DELAY_MS ?? 0);   // no artificial waiting by default
 const STAGE_TIMEOUT = 60_000;
 const REAL_STAGE_TIMEOUT = 15 * 60_000;            // gRNAde on CPU for long RNAs
@@ -156,15 +151,12 @@ async function runJob(jobId: string) {
 
     const ss = await stage(jobId, 2, async () => {
       if (userDb) return { dotBracket: userDb, mfe: null as number | null, source: "user" as const, tool: "user" };
-      if (real) {
-        try {
-          const r = await py<{ dotBracket: string; mfe: number; tool: string }>("fold", { sequence: seq }, 120_000);
-          provenance.secondary = "viennarna";
-          return { dotBracket: r.dotBracket, mfe: r.mfe, source: "predicted" as const, tool: r.tool };
-        } catch (e) { warnings.push(`ViennaRNA was not available (${(e as Error).message}); the built-in folder was used instead.`); }
-      }
-      const f = fold(seq);
-      return { dotBracket: f.dotBracket, mfe: f.mfe, source: "predicted" as const, tool: "built-in folder (demo)" };
+      if (!real) throw new StageError("The real pipeline was not found on the server.", "Check that the validation engine and its Python are installed.");
+      try {
+        const r = await py<{ dotBracket: string; mfe: number; tool: string }>("fold", { sequence: seq }, 120_000);
+        provenance.secondary = "viennarna";
+        return { dotBracket: r.dotBracket, mfe: r.mfe, source: "predicted" as const, tool: r.tool };
+      } catch (e) { throw new StageError(`ViennaRNA failed: ${(e as Error).message}`, "Submit again. If it keeps failing, check the server log."); }
     }, (r) => (r.source === "user" ? "User-provided dot-bracket" : `${r.tool}, MFE ${r.mfe} kcal/mol`), REAL_STAGE_TIMEOUT);
     const nPairs = pairTable(ss.dotBracket).filter((p, i) => p > i).length;
     if (nPairs === 0) warnings.push("No base pairs were found, so the models are mostly unstructured and the confidence is low.");
@@ -172,25 +164,18 @@ async function runJob(jobId: string) {
     const search = await stage(jobId, 3, async () => {
       const lc = lowComplexity(seq);
       if (lc) throw new StageError(`Low-complexity sequence (${lc}). Template search and structure prediction are not meaningful for it.`, "Check that the sequence was pasted correctly, or submit a different RNA.");
-      const demo = searchTemplates(seq);
-      if (!real) return demo;
-      try {
-        const r = await py<PyTemplates>("templates", { sequence: seq }, 300_000);
-        if (r.source === "group") {
-          provenance.templates = "group";
-          provenance.matchedChain = r.matched;
-          return {
-            ...demo,
-            selected: (r.selected ?? []).map((h) => hitFromChain(seq, h.chainId, h.score, ["Group selector (LambdaRank)"])),
-            baseline: r.baseline.map((h) => hitFromChain(seq, h.chainId, h.score, ["John search"])),
-          };
-        }
-        provenance.templates = "john_live";
-        return { ...demo, baseline: r.baseline.map((h) => hitFromChain(seq, h.chainId, h.score, ["John search"])), poolSize: r.poolSize ?? demo.poolSize, libraryChains: r.libraryChains ?? demo.libraryChains };
-      } catch (e) {
-        warnings.push(`The real template search failed (${(e as Error).message}); demo search results are shown.`);
-        return demo;
-      }
+      const demo = searchTemplates(seq);              // only for the pool size / library counts shown
+      let r: PyTemplates;
+      try { r = await py<PyTemplates>("templates", { sequence: seq }, 300_000); }
+      catch (e) { throw new StageError(`The template lookup failed: ${(e as Error).message}`, "Submit again. If it keeps failing, check the server log."); }
+      if (r.source !== "group") throw new StageError("This sequence is not one of the test RNAs with the group's real templates and RNAPro results.", "Pick a sequence from the list on the New prediction page.");
+      provenance.templates = "group";
+      provenance.matchedChain = r.matched;
+      return {
+        ...demo,
+        selected: (r.selected ?? []).map((h) => hitFromChain(seq, h.chainId, h.score, ["Group selector (LambdaRank)"])),
+        baseline: r.baseline.map((h) => hitFromChain(seq, h.chainId, h.score, ["John search"])),
+      };
     }, (r) => provenance.templates === "group" ? `Templates the group's pipeline used for test RNA ${provenance.matchedChain} (selector + john)`
       : provenance.templates === "john_live" ? `John search: ${r.poolSize} of ${r.libraryChains} library chains scored` : `${r.poolSize} candidates pooled from ${r.libraryChains} library chains`, REAL_STAGE_TIMEOUT);
 
@@ -199,73 +184,35 @@ async function runJob(jobId: string) {
     const noCloseTemplate = !best || best.identity < 0.35;
     if (noCloseTemplate) warnings.push("No close template was found in the library. The prediction relies on the sequence alone, so expect lower accuracy.");
 
-    // ---- 5. structures: the group's real RNAPro outputs for test RNAs, otherwise the demo builder
-    const seedBase = parseInt(crypto.createHash("sha1").update(jobId).digest("hex").slice(0, 8), 16);
+    // ---- 5. structures: the group's real RNAPro outputs for test RNAs
     const models = await stage(jobId, 5, async () => {
-      if (real) {
-        try {
-          const r = await py<PyRnapro>("rnapro", { sequence: seq, out_dir: dir }, 120_000);
-          if (r.source === "rnapro" && r.sets) {
-            provenance.structures = "rnapro";
-            provenance.matchedChain = r.matched ?? provenance.matchedChain;
-            return { kind: "rnapro" as const, sets: r.sets };
-          }
-        } catch (e) { warnings.push(`Could not load RNAPro structures (${(e as Error).message}).`); }
-      }
-      const ours = Array.from({ length: N_MODELS }, (_, k) => buildModel(seq, ss.dotBracket, seedBase + k));
-      const base = Array.from({ length: N_MODELS }, (_, k) => buildModel(seq, ss.dotBracket, seedBase + 1000 + k));
-      if (real) {                                    // files for the real engine to score
-        for (const [key, list] of [["ours", ours], ["baseline", base]] as const) {
-          fs.mkdirSync(path.join(dir, key), { recursive: true });
-          list.forEach((m, k) => fs.writeFileSync(path.join(dir, key, `model_${k + 1}.pdb`), toPdb(seq, m, Array(seq.length).fill(0), `${jobId} ${key} MODEL ${k + 1}`)));
-        }
-      }
-      return { kind: "demo" as const, ours, base };
-    }, (m) => (m.kind === "rnapro" ? `RNAPro structures of ${provenance.matchedChain} (precomputed on GPU): ${N_MODELS} + ${N_MODELS} baseline` : `${N_MODELS} models built (demo stand-in for RNAPro)`), REAL_STAGE_TIMEOUT);
-    if (models.kind === "demo") {
-      warnings.push(seq.length > 300
-        ? `Very long sequence (${seq.length} nt). The 3D models come from the demo builder, which is coarse for long RNAs.`
-        : "RNAPro needs a data-centre GPU, so live predictions are not available here: these 3D models come from the demo builder. Real RNAPro structures are shown for the project's 141 test RNAs.");
-    }
+      // Real RNAPro structures only: no demo builder.
+      let r: PyRnapro;
+      try { r = await py<PyRnapro>("rnapro", { sequence: seq, out_dir: dir }, 120_000); }
+      catch (e) { throw new StageError(`Could not load the RNAPro structures: ${(e as Error).message}`, "Submit again. If it keeps failing, check the server log."); }
+      if (r.source !== "rnapro" || !r.sets) throw new StageError("No real RNAPro structures exist for this sequence.", "Pick a sequence from the list on the New prediction page.");
+      provenance.structures = "rnapro";
+      provenance.matchedChain = r.matched ?? provenance.matchedChain;
+      return { kind: "rnapro" as const, sets: r.sets };
+    }, () => `RNAPro structures of ${provenance.matchedChain} (precomputed on GPU): ${N_MODELS} + ${N_MODELS} baseline`, REAL_STAGE_TIMEOUT);
 
     await stage(jobId, 6, async () => {
-      // ---- scores: the real validation engine, or the demo scorer
+      // ---- scores: the real gRNAde validation engine only (no demo scorer)
       type Row = { modelIndex: number; file: string; perplexity: number; z: number; final: number; perNt: number[]; tm: number | null; templates: string | null };
-      let rows: Row[] = [];
-      let baseRanked: { perplexity: number; tm: number | null }[] = [];
-      let thresholds = DEMO_THRESHOLDS;
-      let rankingMethod = "";
-      if (real) {
-        try {
-          const v = await py<PyValidate>("validate", { sequence: seq, ours: path.join(dir, "ours"), baseline: path.join(dir, "baseline"), out_dir: dir }, REAL_STAGE_TIMEOUT);
-          const ours = v.sets.ours;
-          if (!ours?.candidates.length) throw new Error(`no model could be scored${ours?.skipped[0] ? ` (${ours.skipped[0].reason})` : ""}`);
-          const meta = (key: "ours" | "baseline", mi: number) => models.kind === "rnapro" ? models.sets[key].models.find((m) => m.modelIndex === mi) : undefined;
-          rows = ours.candidates.map((c) => ({
-            modelIndex: modelIndexOf(c.file), file: c.pdb!, perplexity: c.perplexity, z: c.zScore, final: c.finalScore,
-            perNt: c.perNucleotide.map((p) => p ?? 0), tm: meta("ours", modelIndexOf(c.file))?.tm ?? null, templates: meta("ours", modelIndexOf(c.file))?.templates ?? null,
-          }));
-          baseRanked = (v.sets.baseline?.candidates ?? []).map((c) => ({ perplexity: c.perplexity, tm: meta("baseline", modelIndexOf(c.file))?.tm ?? null }));
-          thresholds = { high: round(v.thresholds.high), medium: round(v.thresholds.medium) };
-          rankingMethod = `gRNAde validation engine (${v.checkpoint}): teacher-forced perplexity, ${ours.normalization} within this RNA`;
-          provenance.engine = "grnade";
-        } catch (e) {
-          if (models.kind === "rnapro") throw new StageError(`The validation engine failed: ${(e as Error).message}`, "Submit again. If it keeps failing, check the server log.");
-          warnings.push(`The validation engine failed (${(e as Error).message}); demo scores are shown.`);
-        }
-      }
-      if (!rows.length) {
-        if (models.kind !== "demo") throw new StageError("No structures to score.", "Submit again.");
-        const scores = models.ours.map((m, k) => scoreModel(seq, m, seedBase + k));
-        const rank = rankByPerplexity(scores.map((s) => s.perplexity));
-        rows = rank.order.map((mi) => {
-          const file = path.join(dir, `model_${rank.order.indexOf(mi) + 1}.pdb`);
-          fs.writeFileSync(file, toPdb(seq, models.ours[mi], scores[mi].perNucleotide.map((p) => p * 100), `${jobId} RANK ${rank.order.indexOf(mi) + 1} (MODEL ${mi + 1})`));
-          return { modelIndex: mi + 1, file, perplexity: scores[mi].perplexity, z: round(rank.z[mi]), final: round(rank.final[mi]), perNt: scores[mi].perNucleotide, tm: null, templates: null };
-        });
-        baseRanked = models.base.map((m, k) => ({ perplexity: scoreModel(seq, m, seedBase + 1000 + k).perplexity, tm: null })).sort((a, b) => a.perplexity - b.perplexity);
-        rankingMethod = rank.method;
-      }
+      let v: PyValidate;
+      try { v = await py<PyValidate>("validate", { sequence: seq, ours: path.join(dir, "ours"), baseline: path.join(dir, "baseline"), out_dir: dir }, REAL_STAGE_TIMEOUT); }
+      catch (e) { throw new StageError(`The validation engine failed: ${(e as Error).message}`, "Submit again. If it keeps failing, check the server log."); }
+      const ours = v.sets.ours;
+      if (!ours?.candidates.length) throw new StageError(`The validation engine could not score any model${ours?.skipped[0] ? ` (${ours.skipped[0].reason})` : ""}.`, "Check the server log.");
+      const meta = (key: "ours" | "baseline", mi: number) => models.sets[key].models.find((m) => m.modelIndex === mi);
+      const rows: Row[] = ours.candidates.map((c) => ({
+        modelIndex: modelIndexOf(c.file), file: c.pdb!, perplexity: c.perplexity, z: c.zScore, final: c.finalScore,
+        perNt: c.perNucleotide.map((p) => p ?? 0), tm: meta("ours", modelIndexOf(c.file))?.tm ?? null, templates: meta("ours", modelIndexOf(c.file))?.templates ?? null,
+      }));
+      const baseRanked = (v.sets.baseline?.candidates ?? []).map((c) => ({ perplexity: c.perplexity, tm: meta("baseline", modelIndexOf(c.file))?.tm ?? null }));
+      const thresholds = { high: round(v.thresholds.high), medium: round(v.thresholds.medium) };
+      const rankingMethod = `gRNAde validation engine (${v.checkpoint}): teacher-forced perplexity, ${ours.normalization} within this RNA`;
+      provenance.engine = "grnade";
 
       db.prepare("DELETE FROM prediction WHERE job_id=?").run(jobId);
       const ins = db.prepare(`INSERT INTO prediction (prediction_id, job_id, k, model_index, pdb_file_path, dot_bracket, perplexity, z_score, final_score, selector_score, baseline_score, per_nucleotide)
@@ -275,9 +222,9 @@ async function runJob(jobId: string) {
 
       const topPpl = rows[0].perplexity;
       let level = topPpl <= thresholds.high ? "high" : topPpl <= thresholds.medium ? "medium" : "low";
-      const reasons = [`top model perplexity ${topPpl.toFixed(2)} (high ≤ ${thresholds.high}, medium ≤ ${thresholds.medium})`];
-      if (models.kind === "demo" && level !== "low") { level = level === "high" ? "medium" : "low"; reasons.push("lowered one level: the 3D models come from the demo builder"); }
-      else if (noCloseTemplate && level !== "low") { level = level === "high" ? "medium" : "low"; reasons.push("lowered one level: no close template"); }
+      const bands = thresholds.medium > thresholds.high ? `high ≤ ${thresholds.high}, medium ≤ ${thresholds.medium}` : `high ≤ ${thresholds.high}, otherwise low`;
+      const reasons = [`top model perplexity ${topPpl.toFixed(2)} (${bands})`];
+      if (noCloseTemplate && level !== "low") { level = level === "high" ? "medium" : "low"; reasons.push("lowered one level: no close template"); }
       else if (best) reasons.push(`closest template ${best.pdbId} at ${Math.round(best.identity * 100)}% identity`);
       if (nPairs === 0) { level = "low"; reasons.push("no base pairs"); }
       const reason = reasons.join("; ").replace(/^./, (c) => c.toUpperCase());

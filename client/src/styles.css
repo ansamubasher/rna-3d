@@ -164,6 +164,7 @@ label.field { display: block; font-weight: 600; font-size: 13px; margin-bottom: 
 
 /* ---------- submit ---------- */
 .submit-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 20px; align-items: start; }
+.submit-grid > div { min-width: 0; }
 .dropzone {
   border: 1.5px dashed var(--border-strong); border-radius: var(--radius); padding: 22px;
   display: flex; align-items: center; gap: 16px; transition: border-color 0.15s, background 0.15s; cursor: pointer;
@@ -176,6 +177,7 @@ label.field { display: block; font-weight: 600; font-size: 13px; margin-bottom: 
 .counter.over { color: var(--red); }
 .example { display: block; width: 100%; text-align: left; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); cursor: pointer; margin-bottom: 8px; }
 .example:hover { border-color: var(--border-strong); background: var(--surface-3); }
+.example.selected { border-color: var(--accent); background: var(--surface-3); }
 .example .t { font-weight: 600; font-size: 13px; }
 .example .s { font-family: var(--mono); font-size: 11px; color: var(--faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .recent { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 10px; color: var(--text); }

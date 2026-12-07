@@ -128,7 +128,7 @@ function ConfidenceCard({ results }: { results: Results }) {
           <div className="row"><h2>Confidence</h2><ConfidenceBadge level={results.job.confidence} /></div>
           <div className="small muted" style={{ marginTop: 6 }}>{results.job.confidenceReason}.</div>
           <div className="small faint" style={{ marginTop: 6 }}>
-            {results.provenance.engine === "grnade" ? "Thresholds fitted on CASP15 (confidence_thresholds.json)" : "Demo thresholds"}: high ≤ {results.thresholds.high}, medium ≤ {results.thresholds.medium}. Treat the label as a coarse guide.
+            {results.provenance.engine === "grnade" ? "Thresholds fitted on CASP15 (confidence_thresholds.json)" : "Demo thresholds"}: high ≤ {results.thresholds.high}, {results.thresholds.medium > results.thresholds.high ? `medium ≤ ${results.thresholds.medium}` : "otherwise low (the fitted medium band is empty)"}. Treat the label as a coarse guide.
           </div>
         </div>
       </div>

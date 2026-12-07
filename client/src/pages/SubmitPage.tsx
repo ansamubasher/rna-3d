@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { api, ApiError, formatDate, type Job } from "../api";
-import { cleanSequence, validate, EXAMPLES, MAX_LENGTH, type FieldError } from "../validation";
+import { api, ApiError, formatDate, type Job, type TestRna } from "../api";
+import { cleanSequence, validate, MAX_LENGTH, type FieldError } from "../validation";
 import { Icon } from "../components/Icon";
 import { Topbar } from "../components/Layout";
 import { Alert, StatusBadge } from "../components/common";
@@ -22,11 +22,26 @@ export function SubmitPage() {
   const [recent, setRecent] = useState<Job[]>([]);
   const fileRef = useRef<HTMLInputElement>(null);
 
+  const [tests, setTests] = useState<TestRna[] | null>(null);
+  const [testsError, setTestsError] = useState<string | null>(null);
+  const [filter, setFilter] = useState("");
+
   useEffect(() => { api.jobs().then((j) => setRecent(j.slice(0, 4))).catch(() => {}); }, []);
+  useEffect(() => { api.testRnas().then(setTests).catch((e) => setTestsError(e instanceof Error ? e.message : "Could not load the list.")); }, []);
 
   const sequence = useMemo(() => cleanSequence(raw), [raw]);
   const dotBracket = showDb ? dbRaw.replace(/\s+/g, "") : "";
-  const errors = useMemo(() => validate(sequence, dotBracket || null), [sequence, dotBracket]);
+  const match = useMemo(() => tests?.find((t) => t.sequence === sequence), [tests, sequence]);
+  const errors = useMemo(() => {
+    const errs = validate(sequence, dotBracket || null);
+    if (!errs.length && tests && sequence && !match)
+      errs.push({ field: "sequence", message: `Only the ${tests.length} test RNAs with real RNAPro results can be submitted. Pick one from the list on the right.` });
+    return errs;
+  }, [sequence, dotBracket, tests, match]);
+  const shown = useMemo(() => {
+    const q = filter.trim().toUpperCase();
+    return (tests ?? []).filter((t) => !q || t.id.toUpperCase().includes(q) || t.sequence.includes(q.replace(/T/g, "U")));
+  }, [tests, filter]);
   const visibleErrors = touched || raw ? [...errors, ...serverErrors] : [];
   const seqErr = visibleErrors.find((e) => e.field === "sequence");
   const dbErr = visibleErrors.find((e) => e.field === "dotBracket");
@@ -76,8 +91,8 @@ export function SubmitPage() {
       <div className="page">
         <div className="page-head">
           <div>
-            <h1>Enter or upload a sequence</h1>
-            <p>Paste an RNA sequence or upload a file. You can add a secondary structure in dot-bracket notation; otherwise it is predicted.</p>
+            <h1>Choose a test RNA</h1>
+            <p>Only real results are shown: the site accepts the project's test RNAs that have RNAPro structures computed on GPU by the group, scored here by the gRNAde validation engine. Pick one from the list, or paste or upload its sequence.</p>
           </div>
         </div>
         <form className="submit-grid" onSubmit={submit} noValidate>
@@ -154,12 +169,17 @@ export function SubmitPage() {
 
           <div>
             <div className="card">
-              <h3>Try an example</h3>
-              <div style={{ marginTop: 12 }}>
-                {EXAMPLES.map((ex) => (
-                  <button type="button" key={ex.name} className="example" onClick={() => { setRaw(ex.sequence); setName(ex.name); setShowDb(!!ex.dotBracket); setDbRaw(ex.dotBracket); setTouched(true); setFileError(null); }}>
-                    <div className="t">{ex.name}</div>
-                    <div className="s">{ex.sequence}</div>
+              <div className="card-head"><h3>Test RNAs with real results</h3><span className="small faint">{tests ? `${shown.length} of ${tests.length}` : ""}</span></div>
+              <input className="input" placeholder="Search by ID (e.g. 4QEI) or sequence" value={filter} onChange={(e) => setFilter(e.target.value)} style={{ marginTop: 10 }} />
+              {testsError && <div style={{ marginTop: 10 }}><Alert kind="error">{testsError}</Alert></div>}
+              {!tests && !testsError && <div className="small muted" style={{ marginTop: 10 }}>Loading…</div>}
+              {tests?.length === 0 && <div style={{ marginTop: 10 }}><Alert kind="error">No RNAPro results were found on the server.</Alert></div>}
+              <div style={{ marginTop: 12, maxHeight: 420, overflowY: "auto" }}>
+                {shown.map((t) => (
+                  <button type="button" key={t.id} className={`example${match?.id === t.id ? " selected" : ""}`} aria-pressed={match?.id === t.id}
+                    onClick={() => { setRaw(t.sequence); setName(t.id); setShowDb(false); setDbRaw(""); setTouched(true); setFileError(null); setServerErrors([]); }}>
+                    <div className="t">{t.id} <span className="faint small">· {t.length} nt</span></div>
+                    <div className="s">{t.sequence}</div>
                   </button>
                 ))}
               </div>

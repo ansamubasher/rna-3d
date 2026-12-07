@@ -52,13 +52,12 @@ export function AboutPage() {
 
         <div style={{ marginTop: 16 }}>
           <Alert kind="info">
-            <b>What runs for real here.</b> When the project's Python code is installed next to the web app, every job uses
-            ViennaRNA RNAfold for the secondary structure, john's template search over the 1,549 training chains, and the gRNAde validation engine
-            (the released checkpoint, run on CPU) to rank the models and set the confidence label.
-            RNAPro needs a data-centre GPU, so it does not run live: for the project's 141 test RNAs the app shows the group's real RNAPro structures
-            (precomputed on Kaggle GPUs, with the selector's templates and, as the baseline, john's templates) together with each model's TM-score against
-            the experimental structure. For any other sequence the 3D models come from a coarse demo builder and the page says so.
-            Without the Python code the app falls back to demo stand-ins for every stage.
+            <b>Only real results.</b> RNAPro needs a data-centre GPU, so it does not run live. The app therefore accepts only the project's
+            141 test RNAs, for which the group's real RNAPro structures exist (precomputed on Kaggle GPUs, with the selector's templates and,
+            as the baseline, john's templates). Each job uses ViennaRNA RNAfold for the secondary structure, the templates the group's pipeline
+            chose, and the gRNAde validation engine (the released checkpoint, run on CPU) to rank the five models and set the confidence label.
+            Each model's TM-score against the experimental structure is shown for reference and is never used for ranking.
+            Any other sequence is refused, and if the project's Python code is missing no job runs: nothing is ever made up.
           </Alert>
         </div>
 
