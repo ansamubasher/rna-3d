@@ -43,7 +43,7 @@ export function AboutPage() {
             <ul>
               <li><b>No close template.</b> Accuracy is bounded by the best template in the library; only about 58% of validation queries have a structurally similar one.</li>
               <li><b>Better templates don't always give better structures.</b> RNAPro's final predictions stayed at a similar level with either template set (best-of-5 TM 0.758 vs 0.764 on test). It gains clearly only from near-perfect templates.</li>
-              <li><b>Rough confidence labels.</b> The thresholds were fitted on 13 targets and were right for 54% of them in leave-one-out tests. Treat the label as a coarse guide.</li>
+              <li><b>Rough confidence labels.</b> The engine's original thresholds were fitted on 13 CASP15 targets. On the short test RNAs they labelled almost everything low, so the site re-fits them on the 141 test RNAs (top model's gRNAde perplexity against its TM-score; TM ≥ 0.45 counts as high, ≥ 0.30 as medium). Each RNA is labelled with thresholds fitted on the other 140. In those leave-one-out tests the labels reach 49% balanced accuracy (chance is 33%). "High" is right 91% of the time but is given sparingly; "medium" is a wide, uncertain band. Treat the label as a coarse guide.</li>
               <li><b>Long RNAs and pseudoknots.</b> Sequences are limited to 500 nt (the gRNAde checkpoint's training limit). Predicted secondary structures do not include pseudoknots.</li>
               <li><b>Research aid only.</b> Results are retrospective; a prospective blind test is still needed. Do not use them for clinical decisions.</li>
             </ul>

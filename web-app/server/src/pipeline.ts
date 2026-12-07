@@ -124,6 +124,30 @@ interface PyTemplates { source: "group" | "john_live"; matched: string | null; s
 interface PyModel { modelIndex: number; file: string; templates: string; tm: number | null }
 interface PyRnapro { source: "rnapro" | "none"; matched?: string; sets?: Record<"ours" | "baseline", { templateSource: string; models: PyModel[] }> }
 interface PyCand { rank: number; file: string; perplexity: number; zScore: number; finalScore: number; perNucleotide: (number | null)[]; pdb?: string }
+/**
+ * Confidence thresholds re-fitted on the 141 test RNAs (server/py/fit_thresholds.py -> data/confidence_thresholds_test.json).
+ * For a test RNA the thresholds fitted WITHOUT that RNA (leave-one-out) are used, so its label never comes from
+ * thresholds fitted on its own result. Falls back to the engine's CASP15 thresholds when the file is missing.
+ */
+interface Calibration { n_targets: number; high_max_ppl: number; medium_max_ppl: number; loto_balanced_accuracy: number;
+  per_target: { target_id: string; loto_high_max_ppl: number; loto_medium_max_ppl: number }[] }
+const CALIB_FILE = path.resolve(process.cwd(), "data", "confidence_thresholds_test.json");
+let calib: Calibration | null | undefined;
+export function calibration(): Calibration | null {
+  if (calib === undefined) {
+    try { calib = JSON.parse(fs.readFileSync(CALIB_FILE, "utf8")) as Calibration; }
+    catch { calib = null; console.log("No re-fitted thresholds found: using the engine's CASP15 thresholds"); }
+  }
+  return calib;
+}
+function thresholdsFor(chain: string | null, engine: { high: number; medium: number }) {
+  const c = calibration();
+  const t = c?.per_target.find((r) => r.target_id === chain);
+  if (c && t) return { high: round(t.loto_high_max_ppl), medium: round(t.loto_medium_max_ppl), source: "test-loto" as const, n: c.n_targets - 1, balancedAccuracy: c.loto_balanced_accuracy };
+  if (c) return { high: round(c.high_max_ppl), medium: round(c.medium_max_ppl), source: "test" as const, n: c.n_targets, balancedAccuracy: c.loto_balanced_accuracy };
+  return { high: round(engine.high), medium: round(engine.medium), source: "casp15" as const, n: 13, balancedAccuracy: null };
+}
+
 interface PyValidate { checkpoint: string; thresholds: { high: number; medium: number }; sets: Record<string, { normalization: string; confidence: string; skipped: { file: string; reason: string }[]; candidates: PyCand[] }> }
 
 const modelIndexOf = (file: string) => Number(/model_(\d+)\./.exec(path.basename(file))?.[1] ?? 0);
@@ -210,7 +234,7 @@ async function runJob(jobId: string) {
         perNt: c.perNucleotide.map((p) => p ?? 0), tm: meta("ours", modelIndexOf(c.file))?.tm ?? null, templates: meta("ours", modelIndexOf(c.file))?.templates ?? null,
       }));
       const baseRanked = (v.sets.baseline?.candidates ?? []).map((c) => ({ perplexity: c.perplexity, tm: meta("baseline", modelIndexOf(c.file))?.tm ?? null }));
-      const thresholds = { high: round(v.thresholds.high), medium: round(v.thresholds.medium) };
+      const thresholds = thresholdsFor(provenance.matchedChain, v.thresholds);
       const rankingMethod = `gRNAde validation engine (${v.checkpoint}): teacher-forced perplexity, ${ours.normalization} within this RNA`;
       provenance.engine = "grnade";
 
@@ -224,8 +248,8 @@ async function runJob(jobId: string) {
       let level = topPpl <= thresholds.high ? "high" : topPpl <= thresholds.medium ? "medium" : "low";
       const bands = thresholds.medium > thresholds.high ? `high ≤ ${thresholds.high}, medium ≤ ${thresholds.medium}` : `high ≤ ${thresholds.high}, otherwise low`;
       const reasons = [`top model perplexity ${topPpl.toFixed(2)} (${bands})`];
-      if (noCloseTemplate && level !== "low") { level = level === "high" ? "medium" : "low"; reasons.push("lowered one level: no close template"); }
-      else if (best) reasons.push(`closest template ${best.pdbId} at ${Math.round(best.identity * 100)}% identity`);
+      // The label is the calibrated one only; a missing close template is reported as a warning, not by changing the label.
+      if (best) reasons.push(`closest template ${best.pdbId} at ${Math.round(best.identity * 100)}% identity`);
       if (nPairs === 0) { level = "low"; reasons.push("no base pairs"); }
       const reason = reasons.join("; ").replace(/^./, (c) => c.toUpperCase());
 

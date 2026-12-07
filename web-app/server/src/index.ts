@@ -1,6 +1,6 @@
+import "./env.js";
 import fs from "node:fs";
 import path from "node:path";
-try { process.loadEnvFile(path.resolve(process.cwd(), ".env")); } catch { /* no .env */ }
 
 import express from "express";
 import { db } from "./db.js";

@@ -117,6 +117,13 @@ export function StructurePage() {
   );
 }
 
+function thresholdNote(t: Results["thresholds"]) {
+  const acc = t.balancedAccuracy != null ? `; balanced accuracy ${Math.round(t.balancedAccuracy * 100)}% in leave-one-out tests, chance 33%` : "";
+  if (t.source === "test-loto") return `Thresholds fitted on the other ${t.n} test RNAs, not on this one${acc}`;
+  if (t.source === "test") return `Thresholds fitted on ${t.n} test RNAs${acc}`;
+  return "Thresholds fitted on 13 CASP15 targets";
+}
+
 function ConfidenceCard({ results }: { results: Results }) {
   const level = results.job.confidence ?? "low";
   const c = CONF_COPY[level];
@@ -128,7 +135,7 @@ function ConfidenceCard({ results }: { results: Results }) {
           <div className="row"><h2>Confidence</h2><ConfidenceBadge level={results.job.confidence} /></div>
           <div className="small muted" style={{ marginTop: 6 }}>{results.job.confidenceReason}.</div>
           <div className="small faint" style={{ marginTop: 6 }}>
-            {results.provenance.engine === "grnade" ? "Thresholds fitted on CASP15 (confidence_thresholds.json)" : "Demo thresholds"}: high ≤ {results.thresholds.high}, {results.thresholds.medium > results.thresholds.high ? `medium ≤ ${results.thresholds.medium}` : "otherwise low (the fitted medium band is empty)"}. Treat the label as a coarse guide.
+            {thresholdNote(results.thresholds)}: high ≤ {results.thresholds.high}, {results.thresholds.medium > results.thresholds.high ? `medium ≤ ${results.thresholds.medium}, otherwise low` : "otherwise low (the fitted medium band is empty)"}. Treat the label as a coarse guide.
           </div>
         </div>
       </div>

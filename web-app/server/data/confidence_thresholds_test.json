@@ -1,0 +1,1465 @@
+{
+ "source": "kaggle/outputs/local-selector/eval/per_candidate.csv (gRNAde perplexity + TM-score of every RNAPro model)",
+ "method": "thresholds on the top pick's raw gRNAde perplexity, grid as in validation_engine/src/evaluate.py, maximising balanced accuracy (mean recall over high/medium/low); leave-one-target-out testing",
+ "tm_good": 0.45,
+ "tm_ok": 0.3,
+ "n_targets": 141,
+ "high_max_ppl": 2.1281,
+ "medium_max_ppl": 2.6448,
+ "train_balanced_accuracy": 0.6305,
+ "loto_balanced_accuracy": 0.4881,
+ "loto_accuracy": 0.3688,
+ "chance_balanced_accuracy": 0.3333,
+ "loto_precision": {
+  "medium": 0.0909,
+  "high": 0.9091,
+  "low": 0.1935
+ },
+ "truth_counts": {
+  "high": 119,
+  "medium": 13,
+  "low": 9
+ },
+ "loto_confusion": {
+  "high": {
+   "medium": 58,
+   "high": 40,
+   "low": 21
+  },
+  "medium": {
+   "medium": 6,
+   "low": 4,
+   "high": 3
+  },
+  "low": {
+   "medium": 2,
+   "low": 6,
+   "high": 1
+  }
+ },
+ "john_run_balanced_accuracy": 0.5431,
+ "plain_accuracy_fit": {
+  "high_max_ppl": 4.1275,
+  "medium_max_ppl": 4.19,
+  "loto_accuracy": 0.8156,
+  "majority_label": "high",
+  "majority_accuracy": 0.844
+ },
+ "previous": {
+  "fitted_on": "13 CASP15 targets",
+  "high_max_ppl": 2.2324,
+  "medium_max_ppl": 2.2324
+ },
+ "per_target": [
+  {
+   "target_id": "1A9N_Q",
+   "length": 24,
+   "top1_ppl": 2.567801,
+   "top1_tm": 0.9235,
+   "truth": "high",
+   "loto_pred": "medium",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "1BYJ_A",
+   "length": 27,
+   "top1_ppl": 2.014329,
+   "top1_tm": 0.8411,
+   "truth": "high",
+   "loto_pred": "high",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "1D6K_B",
+   "length": 37,
+   "top1_ppl": 2.052371,
+   "top1_tm": 0.6448,
+   "truth": "high",
+   "loto_pred": "high",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "1EC6_D",
+   "length": 20,
+   "top1_ppl": 2.516699,
+   "top1_tm": 0.8454,
+   "truth": "high",
+   "loto_pred": "medium",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "1ET4_B",
+   "length": 35,
+   "top1_ppl": 2.405644,
+   "top1_tm": 0.9672,
+   "truth": "high",
+   "loto_pred": "medium",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "1FYP_A",
+   "length": 27,
+   "top1_ppl": 1.971904,
+   "top1_tm": 0.5465,
+   "truth": "high",
+   "loto_pred": "high",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "1H3E_B",
+   "length": 86,
+   "top1_ppl": 1.967045,
+   "top1_tm": 0.8384,
+   "truth": "high",
+   "loto_pred": "high",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "1HWQ_A",
+   "length": 30,
+   "top1_ppl": 2.599272,
+   "top1_tm": 0.3714,
+   "truth": "medium",
+   "loto_pred": "medium",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "1I6U_C",
+   "length": 37,
+   "top1_ppl": 1.806478,
+   "top1_tm": 0.946,
+   "truth": "high",
+   "loto_pred": "high",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "1IVS_C",
+   "length": 75,
+   "top1_ppl": 1.545338,
+   "top1_tm": 0.8679,
+   "truth": "high",
+   "loto_pred": "high",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "1J2B_D",
+   "length": 77,
+   "top1_ppl": 2.166306,
+   "top1_tm": 0.8746,
+   "truth": "high",
+   "loto_pred": "medium",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "1K6H_A",
+   "length": 22,
+   "top1_ppl": 4.190017,
+   "top1_tm": 0.3469,
+   "truth": "medium",
+   "loto_pred": "low",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "1MFK_A",
+   "length": 23,
+   "top1_ppl": 2.227832,
+   "top1_tm": 0.3731,
+   "truth": "medium",
+   "loto_pred": "high",
+   "loto_high_max_ppl": 2.2612,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "1TJZ_A",
+   "length": 22,
+   "top1_ppl": 2.230271,
+   "top1_tm": 0.188,
+   "truth": "low",
+   "loto_pred": "medium",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "1U2A_A",
+   "length": 20,
+   "top1_ppl": 2.247128,
+   "top1_tm": 0.9034,
+   "truth": "high",
+   "loto_pred": "medium",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "1YNC_A",
+   "length": 31,
+   "top1_ppl": 2.876518,
+   "top1_tm": 0.5253,
+   "truth": "high",
+   "loto_pred": "low",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "1YNG_A",
+   "length": 31,
+   "top1_ppl": 2.826738,
+   "top1_tm": 0.5269,
+   "truth": "high",
+   "loto_pred": "low",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "1YSH_F",
+   "length": 34,
+   "top1_ppl": 1.903086,
+   "top1_tm": 0.9741,
+   "truth": "high",
+   "loto_pred": "high",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "1ZBH_E",
+   "length": 20,
+   "top1_ppl": 2.157406,
+   "top1_tm": 0.676,
+   "truth": "high",
+   "loto_pred": "medium",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "2AU4_A",
+   "length": 41,
+   "top1_ppl": 2.90243,
+   "top1_tm": 0.8811,
+   "truth": "high",
+   "loto_pred": "low",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "2H0S_B",
+   "length": 125,
+   "top1_ppl": 2.161357,
+   "top1_tm": 0.9624,
+   "truth": "high",
+   "loto_pred": "medium",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "2J37_Z",
+   "length": 280,
+   "top1_ppl": 2.483361,
+   "top1_tm": 0.5087,
+   "truth": "high",
+   "loto_pred": "medium",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "2JPP_D",
+   "length": 20,
+   "top1_ppl": 2.531843,
+   "top1_tm": 0.4555,
+   "truth": "high",
+   "loto_pred": "medium",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "2KX8_A",
+   "length": 42,
+   "top1_ppl": 2.198805,
+   "top1_tm": 0.927,
+   "truth": "high",
+   "loto_pred": "medium",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "2MI0_B",
+   "length": 21,
+   "top1_ppl": 2.380708,
+   "top1_tm": 0.3888,
+   "truth": "medium",
+   "loto_pred": "medium",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "2MQT_A",
+   "length": 68,
+   "top1_ppl": 2.036406,
+   "top1_tm": 0.8299,
+   "truth": "high",
+   "loto_pred": "high",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "2N2O_A",
+   "length": 23,
+   "top1_ppl": 2.455356,
+   "top1_tm": 0.4458,
+   "truth": "medium",
+   "loto_pred": "medium",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "2N3R_A",
+   "length": 62,
+   "top1_ppl": 2.181123,
+   "top1_tm": 0.6442,
+   "truth": "high",
+   "loto_pred": "medium",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "2N6S_A",
+   "length": 36,
+   "top1_ppl": 2.1263,
+   "top1_tm": 0.7343,
+   "truth": "high",
+   "loto_pred": "medium",
+   "loto_high_max_ppl": 2.1229,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "2N6W_A",
+   "length": 68,
+   "top1_ppl": 2.220255,
+   "top1_tm": 0.6284,
+   "truth": "high",
+   "loto_pred": "medium",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "2N6X_A",
+   "length": 43,
+   "top1_ppl": 2.336504,
+   "top1_tm": 0.4093,
+   "truth": "medium",
+   "loto_pred": "medium",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "2NBX_A",
+   "length": 108,
+   "top1_ppl": 2.155459,
+   "top1_tm": 0.3847,
+   "truth": "medium",
+   "loto_pred": "high",
+   "loto_high_max_ppl": 2.224,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "2NBY_A",
+   "length": 39,
+   "top1_ppl": 2.539033,
+   "top1_tm": 0.7018,
+   "truth": "high",
+   "loto_pred": "medium",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "2NBZ_A",
+   "length": 40,
+   "top1_ppl": 2.1101,
+   "top1_tm": 0.8239,
+   "truth": "high",
+   "loto_pred": "high",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "2NC0_A",
+   "length": 28,
+   "top1_ppl": 2.186687,
+   "top1_tm": 0.6457,
+   "truth": "high",
+   "loto_pred": "medium",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "2NC1_A",
+   "length": 67,
+   "top1_ppl": 2.465603,
+   "top1_tm": 0.9499,
+   "truth": "high",
+   "loto_pred": "medium",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "2NOQ_B",
+   "length": 46,
+   "top1_ppl": 2.299583,
+   "top1_tm": 0.9888,
+   "truth": "high",
+   "loto_pred": "medium",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "2OM7_C",
+   "length": 96,
+   "top1_ppl": 2.115782,
+   "top1_tm": 0.948,
+   "truth": "high",
+   "loto_pred": "high",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "2TPK_A",
+   "length": 36,
+   "top1_ppl": 2.571419,
+   "top1_tm": 0.9632,
+   "truth": "high",
+   "loto_pred": "medium",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "3B4A_B",
+   "length": 125,
+   "top1_ppl": 2.141943,
+   "top1_tm": 0.8943,
+   "truth": "high",
+   "loto_pred": "medium",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "3DKN_D",
+   "length": 20,
+   "top1_ppl": 2.92306,
+   "top1_tm": 0.8398,
+   "truth": "high",
+   "loto_pred": "low",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "3DKN_F",
+   "length": 32,
+   "top1_ppl": 2.706228,
+   "top1_tm": 0.9626,
+   "truth": "high",
+   "loto_pred": "low",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "3FU2_C",
+   "length": 34,
+   "top1_ppl": 2.251962,
+   "top1_tm": 0.8875,
+   "truth": "high",
+   "loto_pred": "medium",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "3IZZ_D",
+   "length": 60,
+   "top1_ppl": 3.388129,
+   "top1_tm": 0.9118,
+   "truth": "high",
+   "loto_pred": "low",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "3IZZ_E",
+   "length": 100,
+   "top1_ppl": 2.574681,
+   "top1_tm": 0.8627,
+   "truth": "high",
+   "loto_pred": "medium",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "3J2C_O",
+   "length": 144,
+   "top1_ppl": 2.232643,
+   "top1_tm": 0.6511,
+   "truth": "high",
+   "loto_pred": "medium",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "3J3V_B",
+   "length": 119,
+   "top1_ppl": 1.734229,
+   "top1_tm": 0.5258,
+   "truth": "high",
+   "loto_pred": "high",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "4C4W_D",
+   "length": 35,
+   "top1_ppl": 2.098684,
+   "top1_tm": 0.851,
+   "truth": "high",
+   "loto_pred": "high",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "4CXG_1",
+   "length": 135,
+   "top1_ppl": 2.736414,
+   "top1_tm": 0.8411,
+   "truth": "high",
+   "loto_pred": "low",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "4KR3_C",
+   "length": 74,
+   "top1_ppl": 1.770805,
+   "top1_tm": 0.9475,
+   "truth": "high",
+   "loto_pred": "high",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "4L8H_R",
+   "length": 20,
+   "top1_ppl": 2.450627,
+   "top1_tm": 0.8629,
+   "truth": "high",
+   "loto_pred": "medium",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "4P8Z_A",
+   "length": 188,
+   "top1_ppl": 2.171148,
+   "top1_tm": 0.9727,
+   "truth": "high",
+   "loto_pred": "medium",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "4PKD_V",
+   "length": 55,
+   "top1_ppl": 2.340022,
+   "top1_tm": 0.962,
+   "truth": "high",
+   "loto_pred": "medium",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "4Q9R_R",
+   "length": 84,
+   "top1_ppl": 2.380311,
+   "top1_tm": 0.9649,
+   "truth": "high",
+   "loto_pred": "medium",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "4QEI_C",
+   "length": 69,
+   "top1_ppl": 1.772659,
+   "top1_tm": 0.9869,
+   "truth": "high",
+   "loto_pred": "high",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "4QI2_E",
+   "length": 23,
+   "top1_ppl": 2.468919,
+   "top1_tm": 0.7252,
+   "truth": "high",
+   "loto_pred": "medium",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "4QOZ_A",
+   "length": 26,
+   "top1_ppl": 2.306321,
+   "top1_tm": 0.7716,
+   "truth": "high",
+   "loto_pred": "medium",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "4RUM_A",
+   "length": 94,
+   "top1_ppl": 2.375954,
+   "top1_tm": 0.624,
+   "truth": "high",
+   "loto_pred": "medium",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "4TS2_Y",
+   "length": 47,
+   "top1_ppl": 3.827331,
+   "top1_tm": 0.8262,
+   "truth": "high",
+   "loto_pred": "low",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "4UE4_A",
+   "length": 266,
+   "top1_ppl": 2.200043,
+   "top1_tm": 0.579,
+   "truth": "high",
+   "loto_pred": "medium",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "4V6P_AB",
+   "length": 76,
+   "top1_ppl": 2.149174,
+   "top1_tm": 0.9147,
+   "truth": "high",
+   "loto_pred": "medium",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "4V6W_BC",
+   "length": 75,
+   "top1_ppl": 2.200865,
+   "top1_tm": 0.9509,
+   "truth": "high",
+   "loto_pred": "medium",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "4V6X_BC",
+   "length": 75,
+   "top1_ppl": 1.68059,
+   "top1_tm": 0.7045,
+   "truth": "high",
+   "loto_pred": "high",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "4V8M_BD",
+   "length": 119,
+   "top1_ppl": 1.785522,
+   "top1_tm": 0.8712,
+   "truth": "high",
+   "loto_pred": "high",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "4WFM_B",
+   "length": 103,
+   "top1_ppl": 1.833881,
+   "top1_tm": 0.9517,
+   "truth": "high",
+   "loto_pred": "high",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "4WJ3_Q",
+   "length": 76,
+   "top1_ppl": 1.670308,
+   "top1_tm": 0.6987,
+   "truth": "high",
+   "loto_pred": "high",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "5F9H_B",
+   "length": 23,
+   "top1_ppl": 1.962655,
+   "top1_tm": 0.8991,
+   "truth": "high",
+   "loto_pred": "high",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "5IEM_A",
+   "length": 57,
+   "top1_ppl": 2.322525,
+   "top1_tm": 0.8918,
+   "truth": "high",
+   "loto_pred": "medium",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "5JEA_R",
+   "length": 27,
+   "top1_ppl": 3.891889,
+   "top1_tm": 0.0408,
+   "truth": "low",
+   "loto_pred": "low",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "5LJ3_I",
+   "length": 33,
+   "top1_ppl": 3.796015,
+   "top1_tm": 0.7235,
+   "truth": "high",
+   "loto_pred": "low",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "5LYU_B",
+   "length": 58,
+   "top1_ppl": 1.862111,
+   "top1_tm": 0.9772,
+   "truth": "high",
+   "loto_pred": "high",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "5LZD_x",
+   "length": 48,
+   "top1_ppl": 3.380804,
+   "top1_tm": 0.5242,
+   "truth": "high",
+   "loto_pred": "low",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "5MYJ_BB",
+   "length": 115,
+   "top1_ppl": 2.077865,
+   "top1_tm": 0.976,
+   "truth": "high",
+   "loto_pred": "high",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "5T5H_D",
+   "length": 118,
+   "top1_ppl": 1.919421,
+   "top1_tm": 0.9698,
+   "truth": "high",
+   "loto_pred": "high",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "5WWR_D",
+   "length": 75,
+   "top1_ppl": 1.678983,
+   "top1_tm": 0.8216,
+   "truth": "high",
+   "loto_pred": "high",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "5XXB_4",
+   "length": 158,
+   "top1_ppl": 2.612765,
+   "top1_tm": 0.9472,
+   "truth": "high",
+   "loto_pred": "medium",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "5ZWM_H",
+   "length": 206,
+   "top1_ppl": 2.617461,
+   "top1_tm": 0.3605,
+   "truth": "medium",
+   "loto_pred": "low",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.606
+  },
+  {
+   "target_id": "5ZWO_H",
+   "length": 150,
+   "top1_ppl": 2.366303,
+   "top1_tm": 0.4307,
+   "truth": "medium",
+   "loto_pred": "medium",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "6B3K_R",
+   "length": 83,
+   "top1_ppl": 2.360147,
+   "top1_tm": 0.9678,
+   "truth": "high",
+   "loto_pred": "medium",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "6D12_C",
+   "length": 38,
+   "top1_ppl": 2.348647,
+   "top1_tm": 0.9085,
+   "truth": "high",
+   "loto_pred": "medium",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "6EXN_I",
+   "length": 39,
+   "top1_ppl": 3.116667,
+   "top1_tm": 0.2868,
+   "truth": "low",
+   "loto_pred": "low",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "6F4H_B",
+   "length": 22,
+   "top1_ppl": 2.13905,
+   "top1_tm": 0.8705,
+   "truth": "high",
+   "loto_pred": "medium",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "6G7Z_A",
+   "length": 132,
+   "top1_ppl": 2.511291,
+   "top1_tm": 0.9443,
+   "truth": "high",
+   "loto_pred": "medium",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "6G7Z_B",
+   "length": 54,
+   "top1_ppl": 2.896961,
+   "top1_tm": 0.9255,
+   "truth": "high",
+   "loto_pred": "low",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "6G90_2",
+   "length": 143,
+   "top1_ppl": 2.365382,
+   "top1_tm": 0.5077,
+   "truth": "high",
+   "loto_pred": "medium",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "6GB2_BB",
+   "length": 73,
+   "top1_ppl": 2.493539,
+   "top1_tm": 0.7523,
+   "truth": "high",
+   "loto_pred": "medium",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "6I9R_B",
+   "length": 69,
+   "top1_ppl": 2.681527,
+   "top1_tm": 0.6688,
+   "truth": "high",
+   "loto_pred": "low",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "6K0B_Y",
+   "length": 258,
+   "top1_ppl": 2.691068,
+   "top1_tm": 0.2896,
+   "truth": "low",
+   "loto_pred": "medium",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.7043
+  },
+  {
+   "target_id": "6KYV_G",
+   "length": 22,
+   "top1_ppl": 1.844322,
+   "top1_tm": 0.1928,
+   "truth": "low",
+   "loto_pred": "high",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "6SNJ_B",
+   "length": 28,
+   "top1_ppl": 2.559107,
+   "top1_tm": 0.6584,
+   "truth": "high",
+   "loto_pred": "medium",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "6TNN_V",
+   "length": 116,
+   "top1_ppl": 1.68866,
+   "top1_tm": 0.9589,
+   "truth": "high",
+   "loto_pred": "high",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "6TPQ_V",
+   "length": 123,
+   "top1_ppl": 1.67106,
+   "top1_tm": 0.9141,
+   "truth": "high",
+   "loto_pred": "high",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "6ZDQ_C",
+   "length": 65,
+   "top1_ppl": 2.218491,
+   "top1_tm": 0.8557,
+   "truth": "high",
+   "loto_pred": "medium",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "6ZM5_B",
+   "length": 72,
+   "top1_ppl": 2.672174,
+   "top1_tm": 0.9021,
+   "truth": "high",
+   "loto_pred": "low",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6495
+  },
+  {
+   "target_id": "6ZP4_1",
+   "length": 75,
+   "top1_ppl": 1.620885,
+   "top1_tm": 0.9432,
+   "truth": "high",
+   "loto_pred": "high",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "7A5P_2",
+   "length": 155,
+   "top1_ppl": 2.702315,
+   "top1_tm": 0.3674,
+   "truth": "medium",
+   "loto_pred": "low",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "7ABI_2",
+   "length": 188,
+   "top1_ppl": 2.945881,
+   "top1_tm": 0.6073,
+   "truth": "high",
+   "loto_pred": "low",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "7B5K_z",
+   "length": 76,
+   "top1_ppl": 1.758012,
+   "top1_tm": 0.78,
+   "truth": "high",
+   "loto_pred": "high",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "7DCO_H",
+   "length": 169,
+   "top1_ppl": 2.52217,
+   "top1_tm": 0.4872,
+   "truth": "high",
+   "loto_pred": "medium",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "7DD4_A",
+   "length": 36,
+   "top1_ppl": 1.918418,
+   "top1_tm": 0.8313,
+   "truth": "high",
+   "loto_pred": "high",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "7KI3_B",
+   "length": 23,
+   "top1_ppl": 3.834584,
+   "top1_tm": 0.2195,
+   "truth": "low",
+   "loto_pred": "low",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "7KUB_A",
+   "length": 60,
+   "top1_ppl": 3.072603,
+   "top1_tm": 0.9655,
+   "truth": "high",
+   "loto_pred": "low",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "7L49_E",
+   "length": 135,
+   "top1_ppl": 2.558437,
+   "top1_tm": 0.72,
+   "truth": "high",
+   "loto_pred": "medium",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "7NWW_z",
+   "length": 88,
+   "top1_ppl": 2.071986,
+   "top1_tm": 0.9738,
+   "truth": "high",
+   "loto_pred": "high",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "7OIA_z",
+   "length": 73,
+   "top1_ppl": 2.148553,
+   "top1_tm": 0.6367,
+   "truth": "high",
+   "loto_pred": "medium",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "7OQE_2",
+   "length": 143,
+   "top1_ppl": 2.311631,
+   "top1_tm": 0.5379,
+   "truth": "high",
+   "loto_pred": "medium",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "7P0V_B",
+   "length": 24,
+   "top1_ppl": 1.944472,
+   "top1_tm": 0.8661,
+   "truth": "high",
+   "loto_pred": "high",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "7PWG_3",
+   "length": 120,
+   "top1_ppl": 1.937396,
+   "top1_tm": 0.9403,
+   "truth": "high",
+   "loto_pred": "high",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "7Q7Z_C",
+   "length": 24,
+   "top1_ppl": 3.922616,
+   "top1_tm": 0.5403,
+   "truth": "high",
+   "loto_pred": "low",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "7QIZ_5",
+   "length": 120,
+   "top1_ppl": 1.817796,
+   "top1_tm": 0.9852,
+   "truth": "high",
+   "loto_pred": "high",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "7QR3_D",
+   "length": 69,
+   "top1_ppl": 2.216009,
+   "top1_tm": 0.8698,
+   "truth": "high",
+   "loto_pred": "medium",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "7QR4_B",
+   "length": 69,
+   "top1_ppl": 2.392943,
+   "top1_tm": 0.8433,
+   "truth": "high",
+   "loto_pred": "medium",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "7R7C_1",
+   "length": 226,
+   "top1_ppl": 2.270433,
+   "top1_tm": 0.3567,
+   "truth": "medium",
+   "loto_pred": "medium",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "7T1N_A",
+   "length": 56,
+   "top1_ppl": 2.219808,
+   "top1_tm": 0.6966,
+   "truth": "high",
+   "loto_pred": "medium",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "7UCJ_2",
+   "length": 76,
+   "top1_ppl": 1.674536,
+   "top1_tm": 0.9281,
+   "truth": "high",
+   "loto_pred": "high",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "7VPX_L",
+   "length": 164,
+   "top1_ppl": 2.420702,
+   "top1_tm": 0.8067,
+   "truth": "high",
+   "loto_pred": "medium",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "8BRM_LE",
+   "length": 121,
+   "top1_ppl": 1.792873,
+   "top1_tm": 0.9692,
+   "truth": "high",
+   "loto_pred": "high",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "8BTD_v",
+   "length": 75,
+   "top1_ppl": 1.761771,
+   "top1_tm": 0.6937,
+   "truth": "high",
+   "loto_pred": "high",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "8DC2_B",
+   "length": 52,
+   "top1_ppl": 3.749091,
+   "top1_tm": 0.3201,
+   "truth": "medium",
+   "loto_pred": "low",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "8FCS_A",
+   "length": 71,
+   "top1_ppl": 2.242587,
+   "top1_tm": 0.8436,
+   "truth": "high",
+   "loto_pred": "medium",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "8FRU_3",
+   "length": 120,
+   "top1_ppl": 1.801687,
+   "top1_tm": 0.93,
+   "truth": "high",
+   "loto_pred": "high",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "8G4W_R",
+   "length": 47,
+   "top1_ppl": 2.964502,
+   "top1_tm": 0.8154,
+   "truth": "high",
+   "loto_pred": "low",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "8G8Z_R",
+   "length": 48,
+   "top1_ppl": 3.030677,
+   "top1_tm": 0.8266,
+   "truth": "high",
+   "loto_pred": "low",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "8HIO_B",
+   "length": 56,
+   "top1_ppl": 2.839943,
+   "top1_tm": 0.256,
+   "truth": "low",
+   "loto_pred": "low",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "8IPB_TB",
+   "length": 120,
+   "top1_ppl": 2.055907,
+   "top1_tm": 0.973,
+   "truth": "high",
+   "loto_pred": "high",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "8JIV_Ab",
+   "length": 119,
+   "top1_ppl": 2.106756,
+   "top1_tm": 0.98,
+   "truth": "high",
+   "loto_pred": "high",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "8K15_C",
+   "length": 470,
+   "top1_ppl": 2.287165,
+   "top1_tm": 0.8461,
+   "truth": "high",
+   "loto_pred": "medium",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "8Q7Z_V",
+   "length": 76,
+   "top1_ppl": 1.816853,
+   "top1_tm": 0.727,
+   "truth": "high",
+   "loto_pred": "high",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "8QPP_Y",
+   "length": 112,
+   "top1_ppl": 1.816081,
+   "top1_tm": 0.9706,
+   "truth": "high",
+   "loto_pred": "high",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "8R08_1",
+   "length": 163,
+   "top1_ppl": 2.467321,
+   "top1_tm": 0.7851,
+   "truth": "high",
+   "loto_pred": "medium",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "8RFJ_H",
+   "length": 61,
+   "top1_ppl": 3.68851,
+   "top1_tm": 0.2547,
+   "truth": "low",
+   "loto_pred": "low",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "8SQJ_O",
+   "length": 20,
+   "top1_ppl": 2.398873,
+   "top1_tm": 0.7113,
+   "truth": "high",
+   "loto_pred": "medium",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "8TPU_AC",
+   "length": 159,
+   "top1_ppl": 2.688199,
+   "top1_tm": 0.8565,
+   "truth": "high",
+   "loto_pred": "low",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "8UBA_I",
+   "length": 140,
+   "top1_ppl": 2.747942,
+   "top1_tm": 0.5358,
+   "truth": "high",
+   "loto_pred": "low",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "8UZB_B",
+   "length": 107,
+   "top1_ppl": 2.454836,
+   "top1_tm": 0.9537,
+   "truth": "high",
+   "loto_pred": "medium",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "8ZDR_A",
+   "length": 159,
+   "top1_ppl": 2.366768,
+   "top1_tm": 0.8096,
+   "truth": "high",
+   "loto_pred": "medium",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "9AUF_B",
+   "length": 158,
+   "top1_ppl": 2.31425,
+   "top1_tm": 0.9075,
+   "truth": "high",
+   "loto_pred": "medium",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "9BZ1_B",
+   "length": 89,
+   "top1_ppl": 2.129968,
+   "top1_tm": 0.4239,
+   "truth": "medium",
+   "loto_pred": "high",
+   "loto_high_max_ppl": 2.224,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "9DTR_I",
+   "length": 48,
+   "top1_ppl": 3.807419,
+   "top1_tm": 0.2394,
+   "truth": "low",
+   "loto_pred": "low",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "9EOW_A",
+   "length": 29,
+   "top1_ppl": 2.311134,
+   "top1_tm": 0.6775,
+   "truth": "high",
+   "loto_pred": "medium",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  },
+  {
+   "target_id": "9FI8_hG",
+   "length": 68,
+   "top1_ppl": 4.064906,
+   "top1_tm": 0.475,
+   "truth": "high",
+   "loto_pred": "low",
+   "loto_high_max_ppl": 2.1281,
+   "loto_medium_max_ppl": 2.6448
+  }
+ ]
+}

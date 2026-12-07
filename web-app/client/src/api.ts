@@ -29,7 +29,8 @@ export interface Results {
   baselineTemplates: Template[];
   warnings: string[];
   rankingMethod: string;
-  thresholds: { high: number; medium: number };
+  /** test-loto: re-fitted on the other test RNAs (leave-one-out); test: on all test RNAs; casp15: the engine's original fit */
+  thresholds: { high: number; medium: number; source?: "test-loto" | "test" | "casp15"; n?: number; balancedAccuracy?: number | null };
   poolSize: number;
   libraryChains: number;
   provenance: Provenance;

@@ -1,7 +1,7 @@
 /**
  * Bridge to the project's real Python code (server/py/bridge.py), run with the validation engine's Python.
  *
- *   FOLDSCOPE_VE      validation_engine folder (default: ../../grenade/validation_engine from server/)
+ *   FOLDSCOPE_VE      validation_engine folder (default: the nearest grenade/validation_engine above server/)
  *   FOLDSCOPE_PYTHON  Python with gRNAde, ViennaRNA, biotite (default: <VE>/tools/venvs/rna/Scripts/python.exe)
  *   FOLDSCOPE_MODE    "demo" forces the built-in stand-ins even when the real code is available
  *
@@ -12,7 +12,17 @@ import fs from "node:fs";
 import path from "node:path";
 
 const SERVER = process.cwd();
-export const VE_DIR = path.resolve(process.env.FOLDSCOPE_VE ?? path.join(SERVER, "..", "..", "grenade", "validation_engine"));
+/** FOLDSCOPE_VE, else the first grenade/validation_engine found in this folder or any folder above it. */
+function findVe(): string {
+  if (process.env.FOLDSCOPE_VE) return path.resolve(process.env.FOLDSCOPE_VE);
+  for (let dir = SERVER; ; dir = path.dirname(dir)) {
+    const ve = path.join(dir, "grenade", "validation_engine");
+    if (fs.existsSync(path.join(ve, "validate.py"))) return ve;
+    if (path.dirname(dir) === dir) return path.join(SERVER, "..", "..", "grenade", "validation_engine");
+  }
+}
+export const VE_DIR = findVe();
+process.env.FOLDSCOPE_VE = VE_DIR;                       // bridge.py reads the same folder
 const PYTHON = path.resolve(process.env.FOLDSCOPE_PYTHON ?? path.join(VE_DIR, "tools", "venvs", "rna",
   process.platform === "win32" ? "Scripts/python.exe" : "bin/python"));
 const SCRIPT = path.join(SERVER, "py", "bridge.py");
