@@ -1,0 +1,14 @@
+{
+  "id": "ansamubasher/ve-validate",
+  "title": "ve-validate",
+  "code_file": "ve_validate.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": true,
+  "dataset_sources": ["ansamubasher/ve-code"],
+  "competition_sources": [],
+  "kernel_sources": ["ansamubasher/ve-rnapro-run", "ansamubasher/ve-rnapro-inputs"],
+  "model_sources": []
+}

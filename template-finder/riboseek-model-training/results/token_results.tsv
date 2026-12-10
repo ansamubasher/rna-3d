@@ -1,0 +1,17 @@
+method	split	subset	n_chains	n_positions	rs20_acc	rs20_macro_f1	rs20_top3_acc	rs80_acc	acc_len_<=50	acc_len_51-100	acc_len_101-200	acc_len_201-500
+majority	val	all	159	14780	18.3	1.5		18.3				
+base_only	val	all	159	14780	20.2	2.8		20.2				
+window_k7	val	all	159	14780	22.0	7.1		22.0				
+transformer_model	val	all	159	14780	27.0	16.6	54.8	27.0	30.4	32.5	30.2	16.2
+majority	val	no_borderline	122	11385	19.0	1.6		19.0				
+base_only	val	no_borderline	122	11385	20.8	2.9		20.8				
+window_k7	val	no_borderline	122	11385	22.2	6.7		22.2				
+transformer_model	val	no_borderline	122	11385	27.3	16.0	55.2	27.3	30.0	32.6	31.1	16.6
+majority	test	all	176	14781	20.9	1.7		20.9				
+base_only	test	all	176	14781	21.2	2.8		21.2				
+window_k7	test	all	176	14781	22.8	6.7		22.8				
+transformer_model	test	all	176	14781	29.1	20.0	57.9	29.1	24.8	31.3	32.5	19.5
+majority	test	no_borderline	166	13682	20.5	1.7		20.5				
+base_only	test	no_borderline	166	13682	20.9	2.8		20.9				
+window_k7	test	no_borderline	166	13682	22.7	6.7		22.7				
+transformer_model	test	no_borderline	166	13682	29.5	20.5	58.0	29.5	24.8	31.7	33.1	19.5

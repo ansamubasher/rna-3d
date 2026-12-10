@@ -1,0 +1,4 @@
+data/
+results/method1/sequence_scores.npz
+__pycache__/
+tools/

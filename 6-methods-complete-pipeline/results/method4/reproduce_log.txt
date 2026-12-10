@@ -1,0 +1,27 @@
+ViennaRNA 2.8.0: folded 1884 in 25 s, paired share 0.60; 1A9N_Q (((((.............))))).
+score matrices done, 154 s
+validation weight 0.00: first-ranked mean TM 0.270
+validation weight 0.25: first-ranked mean TM 0.274
+validation weight 0.50: first-ranked mean TM 0.255
+validation weight 0.75: first-ranked mean TM 0.226
+validation weight 1.00: first-ranked mean TM 0.204
+method                                Structure only  Structure + sequence (weight 0.25)  Sequence alignment  Random
+Mean TM, first-ranked                          0.217                               0.295               0.297   0.098
+Median TM, first-ranked                        0.115                               0.152               0.162   0.092
+Mean TM, best of 5 (oracle)                    0.275                               0.332               0.331   0.148
+Share TM >= 0.45, first-ranked                 0.157                               0.259               0.265   0.000
+Share TM >= 0.45, best of 5 (oracle)           0.217                               0.289               0.283   0.030
+Mean coverage, first-ranked                    0.896                               0.932               0.933   0.651
+Mean identity, first-ranked                    0.673                               0.762               0.768   0.660
+Chosen structure weight on validation: 0.25
+first-ranked, Structure only - sequence alignment: mean difference -0.0804, 95% CI [-0.1035, -0.0590], Wilcoxon p = 1.64e-12, better on 48, worse on 107, tied on 11 (n = 166)
+first-ranked, Structure only - random: mean difference +0.1192, 95% CI [+0.0864, +0.1544], Wilcoxon p = 9.44e-12, better on 120, worse on 46, tied on 0 (n = 166)
+first-ranked, Structure + sequence (weight 0.25) - sequence alignment: mean difference -0.0025, 95% CI [-0.0113, +0.0065], Wilcoxon p = 0.149, better on 37, worse on 43, tied on 86 (n = 166)
+first-ranked, Structure + sequence (weight 0.25) - random: mean difference +0.1971, 95% CI [+0.1581, +0.2371], Wilcoxon p = 6.59e-21, better on 135, worse on 31, tied on 0 (n = 166)
+best-of-5 oracle, Structure only - sequence alignment: mean difference -0.0560, 95% CI [-0.0771, -0.0371], Wilcoxon p = 4.41e-07, better on 57, worse on 98, tied on 11 (n = 166)
+best-of-5 oracle, Structure only - random: mean difference +0.1272, 95% CI [+0.0935, +0.1644], Wilcoxon p = 1.36e-11, better on 116, worse on 50, tied on 0 (n = 166)
+best-of-5 oracle, Structure + sequence (weight 0.25) - sequence alignment: mean difference +0.0011, 95% CI [-0.0042, +0.0066], Wilcoxon p = 0.788, better on 41, worse on 44, tied on 81 (n = 166)
+best-of-5 oracle, Structure + sequence (weight 0.25) - random: mean difference +0.1843, 95% CI [+0.1472, +0.2227], Wilcoxon p = 1.29e-20, better on 137, worse on 29, tied on 0 (n = 166)
+Same-fold template (best-of-5) found by Structure only but not by sequence alignment: 2 of 166
+Same-fold template (best-of-5) found by Structure + sequence (weight 0.25) but not by sequence alignment: 1 of 166
+done in 378 s

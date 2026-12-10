@@ -1,0 +1,26 @@
+{"chains": 1884, "splits": {"train": 1549, "test": 176, "val": 159}, "library": 1549, "queries": 166, "team_families_shared_train_test": 0}
+  sequence scores 25/166, 161 s
+  sequence scores 50/166, 324 s
+  sequence scores 75/166, 577 s
+  sequence scores 100/166, 818 s
+  sequence scores 125/166, 871 s
+  sequence scores 150/166, 906 s
+  sequence scores 166/166, 1085 s
+  scored 25/166 queries, 24 s
+  scored 50/166 queries, 44 s
+  scored 75/166 queries, 82 s
+  scored 100/166 queries, 119 s
+  scored 125/166 queries, 168 s
+  scored 150/166 queries, 203 s
+  scored 166/166 queries, 223 s
+method                                Sequence alignment   Random
+Queries                                          166.000  166.000
+Queries with a template                          166.000  166.000
+Mean TM, first-ranked                              0.297    0.098
+Median TM, first-ranked                            0.162    0.092
+Mean TM, best of 5 (oracle)                        0.331    0.148
+Share TM >= 0.45, first-ranked                     0.265    0.000
+Share TM >= 0.45, best of 5 (oracle)               0.283    0.030
+Mean identity, first-ranked                        0.768    0.660
+first-ranked, sequence alignment - random, all queries: mean difference +0.1997, 95% CI [+0.1604, +0.2413], Wilcoxon p = 1.1e-21, better on 140, worse on 26, tied on 0 (n = 166)
+best-of-5 oracle, sequence alignment - random, all queries: mean difference +0.1832, 95% CI [+0.1450, +0.2226], Wilcoxon p = 1.89e-21, better on 142, worse on 24, tied on 0 (n = 166)

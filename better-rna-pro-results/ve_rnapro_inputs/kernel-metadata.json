@@ -1,0 +1,14 @@
+{
+  "id": "ansamubasher/ve-rnapro-inputs",
+  "title": "ve-rnapro-inputs",
+  "code_file": "ve_rnapro_inputs.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": true,
+  "dataset_sources": ["ansamubasher/ve-code"],
+  "competition_sources": ["stanford-rna-3d-folding"],
+  "kernel_sources": ["alizehadeel/dataprep"],
+  "model_sources": []
+}

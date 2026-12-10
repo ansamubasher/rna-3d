@@ -1,0 +1,16 @@
+Sequence alignment - Random: mean difference +0.1997, 95% CI [+0.1605, +0.2413], Wilcoxon p = 1.1e-21, better on 140, worse on 26, tied on 0 (n = 166)
+Oracle - Sequence alignment: mean difference +0.1061, 95% CI [+0.0924, +0.1208], Wilcoxon p = 4.9e-26, better on 148, worse on 0, tied on 18 (n = 166)
+Sequence alignment - MMseqs2: mean difference +0.1804, 95% CI [+0.1528, +0.2110], Wilcoxon p = 2.69e-25, better on 140, worse on 7, tied on 19 (n = 166)
+4-mer composition - Random: mean difference +0.1226, 95% CI [+0.0909, +0.1564], Wilcoxon p = 2.61e-14, better on 125, worse on 40, tied on 1 (n = 166)
+Oracle - 4-mer composition: mean difference +0.1832, 95% CI [+0.1555, +0.2125], Wilcoxon p = 3.47e-27, better on 155, worse on 0, tied on 11 (n = 166)
+4-mer composition - MMseqs2: mean difference +0.1033, 95% CI [+0.0707, +0.1336], Wilcoxon p = 1.36e-16, better on 140, worse on 14, tied on 12 (n = 166)
+Method 4: structure only - Random: mean difference +0.1192, 95% CI [+0.0867, +0.1540], Wilcoxon p = 9.65e-12, better on 120, worse on 46, tied on 0 (n = 166)
+Oracle - Method 4: structure only: mean difference +0.1865, 95% CI [+0.1651, +0.2095], Wilcoxon p = 2.46e-28, better on 162, worse on 0, tied on 4 (n = 166)
+Method 4: structure only - MMseqs2: mean difference +0.0999, 95% CI [+0.0700, +0.1291], Wilcoxon p = 2.07e-13, better on 138, worse on 26, tied on 2 (n = 166)
+Method 4: structure + sequence - Random: mean difference +0.1971, 95% CI [+0.1570, +0.2387], Wilcoxon p = 6.44e-21, better on 135, worse on 31, tied on 0 (n = 166)
+Oracle - Method 4: structure + sequence: mean difference +0.1086, 95% CI [+0.0951, +0.1223], Wilcoxon p = 2.3e-26, better on 150, worse on 0, tied on 16 (n = 166)
+Method 4: structure + sequence - MMseqs2: mean difference +0.1778, 95% CI [+0.1510, +0.2073], Wilcoxon p = 5.43e-26, better on 142, worse on 11, tied on 13 (n = 166)
+MMseqs2 - Random: mean difference +0.0193, 95% CI [-0.0205, +0.0630], Wilcoxon p = 2.34e-05, better on 30, worse on 136, tied on 0 (n = 166)
+Oracle - MMseqs2: mean difference +0.2864, 95% CI [+0.2585, +0.3156], Wilcoxon p = 7.65e-28, better on 159, worse on 0, tied on 7 (n = 166)
+Sequence alignment #1 template is the Oracle template (or as good) for 10.8% of queries
+Queries where some eligible template reaches TM >= 0.45 (Oracle): 53 of 166

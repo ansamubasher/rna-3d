@@ -1,0 +1,57 @@
+# ---------------------------------------------------------------
+# Repo-wide ignores. Subprojects keep their own .gitignore files
+# for project-specific rules.
+# ---------------------------------------------------------------
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+venvs/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Node
+node_modules/
+
+# Secrets / local config
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs and partial downloads
+*.log
+*.kaggle-partial
+
+# ---------------------------------------------------------------
+# Project-specific
+# ---------------------------------------------------------------
+
+# 6-methods pipeline: MMseqs2 scratch dir
+6-methods-complete-pipeline/results/baselines/mmseqs_work/
+
+# better-rna-pro-results: external tools (cloned repos, venvs, builds)
+# and generated run outputs (~1.1 GB of predicted structures)
+better-rna-pro-results/tools/
+better-rna-pro-results/outputs/

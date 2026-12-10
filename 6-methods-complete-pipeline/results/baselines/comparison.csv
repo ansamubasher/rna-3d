@@ -1,0 +1,12 @@
+,"Mean TM, first-ranked","Median TM, first-ranked",Share TM >= 0.45,"Gap closed (Random=0%, Oracle=100%)",Role
+Random,0.098,0.092,0.0,0.0,lower reference
+MMseqs2,0.117,0.0,0.145,0.063,paper baseline
+Method 3: embedding (plain),0.133,0.106,0.042,0.115,method (Colab numbers)
+Method 1: Rfam only,0.187,0.0,0.241,0.292,method (Colab numbers)
+"Method 3: embedding, standardised",0.212,0.121,0.139,0.374,method (Colab numbers)
+Method 4: structure only,0.217,0.115,0.157,0.39,method (re-run here)
+4-mer composition,0.22,0.12,0.169,0.401,extra check (re-run here)
+Method 4: structure + sequence,0.295,0.152,0.259,0.645,method (re-run here)
+Sequence alignment,0.297,0.162,0.265,0.653,team baseline (shared)
+Method 1: Rfam + fallback,0.298,0.163,0.265,0.655,method (Colab numbers)
+Oracle,0.403,0.316,0.319,1.0,upper reference

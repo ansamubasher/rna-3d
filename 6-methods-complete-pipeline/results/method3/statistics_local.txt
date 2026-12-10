@@ -1,0 +1,4 @@
+top 1, Random - Sequence alignment: mean difference -0.1997, 95% CI [-0.2413, -0.1605], Wilcoxon p = 1.1e-21, better on 26, worse on 140, tied on 0 (n = 166)
+best of 5, Random - Sequence alignment: mean difference -0.1832, 95% CI [-0.2227, -0.1449], Wilcoxon p = 1.89e-21, better on 24, worse on 142, tied on 0 (n = 166)
+top 1, 4-mer composition (extra check) - Sequence alignment: mean difference -0.0771, 95% CI [-0.1085, -0.0492], Wilcoxon p = 8.04e-06, better on 67, worse on 84, tied on 15 (n = 166)
+best of 5, 4-mer composition (extra check) - Sequence alignment: mean difference -0.0714, 95% CI [-0.1034, -0.0419], Wilcoxon p = 1.99e-05, better on 60, worse on 90, tied on 16 (n = 166)

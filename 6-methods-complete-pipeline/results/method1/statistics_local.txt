@@ -1,0 +1,2 @@
+first-ranked, sequence alignment - random, all queries: mean difference +0.1997, 95% CI [+0.1604, +0.2413], Wilcoxon p = 1.1e-21, better on 140, worse on 26, tied on 0 (n = 166)
+best-of-5 oracle, sequence alignment - random, all queries: mean difference +0.1832, 95% CI [+0.1450, +0.2226], Wilcoxon p = 1.89e-21, better on 142, worse on 24, tied on 0 (n = 166)

@@ -1,0 +1,18 @@
+oracle 10/166 queries, 383 s
+oracle 20/166 queries, 504 s
+oracle 30/166 queries, 560 s
+oracle 40/166 queries, 714 s
+oracle 50/166 queries, 780 s
+oracle 60/166 queries, 817 s
+oracle 70/166 queries, 924 s
+oracle 80/166 queries, 1032 s
+oracle 90/166 queries, 1186 s
+oracle 100/166 queries, 1204 s
+oracle 110/166 queries, 1239 s
+oracle 120/166 queries, 1253 s
+oracle 130/166 queries, 1266 s
+oracle 140/166 queries, 1277 s
+oracle 150/166 queries, 1284 s
+oracle 160/166 queries, 1293 s
+oracle 166/166 queries, 1294 s
+pairs scored: 257062; mean oracle TM: 0.403; share >= 0.45: 0.319

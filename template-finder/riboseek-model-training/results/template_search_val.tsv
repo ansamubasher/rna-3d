@@ -1,0 +1,21 @@
+method	subset	n	n_with_relevant	recall1	recall5	mean_top1_tm	mean_coverage	mapping_quality
+sequence_only	all	159	97	67.0	85.6	0.426	0.906	0.69
+sequence_only	no_borderline	122	76	69.7	84.2	0.439	0.911	0.728
+oracle_rs20	all	159	97	70.1	85.6	0.435	0.592	0.582
+oracle_rs20	no_borderline	122	76	69.7	85.5	0.445	0.61	0.56
+oracle_rs80	all	159	97	66.0	81.4	0.416	0.379	0.743
+oracle_rs80	no_borderline	122	76	64.5	78.9	0.422	0.377	0.716
+pred_rs20_top1	all	159	97	48.5	54.6	0.34	0.645	0.385
+pred_rs20_top1	no_borderline	122	76	40.8	48.7	0.33	0.624	0.317
+pred_rs20_top3	all	159	97	44.3	57.7	0.35	0.946	0.496
+pred_rs20_top3	no_borderline	122	76	36.8	51.3	0.343	0.946	0.445
+pred_rs20_logp	all	159	97	49.5	59.8	0.344	0.814	0.371
+pred_rs20_logp	no_borderline	122	76	42.1	53.9	0.336	0.804	0.34
+pred_rs80_top1	all	159	97	50.5	59.8	0.348	0.301	0.751
+pred_rs80_top1	no_borderline	122	76	46.1	53.9	0.347	0.261	0.731
+mmseqs2	all	159	97	49.5	59.8	0.247	0.413	
+mmseqs2	no_borderline	122	76	46.1	52.6	0.23	0.37	
+oracle_rs20+prefilter	all	159	97	71.1	85.6	0.437	0.591	0.59
+oracle_rs20+prefilter	no_borderline	122	76	69.7	85.5	0.446	0.606	0.566
+pred_rs20_top1+prefilter	all	159	97	48.5	54.6	0.337	0.642	0.373
+pred_rs20_top1+prefilter	no_borderline	122	76	40.8	48.7	0.328	0.623	0.322

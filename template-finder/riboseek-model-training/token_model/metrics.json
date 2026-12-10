@@ -1,0 +1,20 @@
+{
+ "model": "base (v1)",
+ "best_epoch": 48,
+ "val_accuracy": 27.1,
+ "val_macro_f1": 16.5,
+ "val_top3_accuracy": 54.9,
+ "val_accuracy_no_borderline": 27.4,
+ "val_macro_f1_no_borderline": 15.9,
+ "val_accuracy_by_length": {
+  "<=50": 30.2,
+  "51-100": 32.7,
+  "101-200": 30.3,
+  "201-500": 16.3
+ },
+ "baselines_val_accuracy": {
+  "majority": 18.3,
+  "base_only": 20.2,
+  "window_k7": 22.0
+ }
+}

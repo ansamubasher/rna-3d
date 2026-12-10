@@ -1,0 +1,16 @@
+target_id,candidate_id,source_file,model_index,clean_pdb,map_json,target_length,length,coverage,n_mismatch,mismatch_fraction,n_extra_residues,n_nonstandard_dropped,n_missing_c4_dropped,status,skip_reason,flags
+R1107,7QR4_B,data\raw\casp15\natives_clean\R1107\7QR4_B.pdb,1,data\processed\natives\candidates\R1107\7QR4_B.pdb,data\processed\natives\candidates\R1107\7QR4_B.map.json,69,69,1.0,0,0.0,0,0,0,ok,,
+R1108,7QR3_C,data\raw\casp15\natives_clean\R1108\7QR3_C.pdb,1,data\processed\natives\candidates\R1108\7QR3_C.pdb,data\processed\natives\candidates\R1108\7QR3_C.map.json,69,69,1.0,0,0.0,0,1,0,ok,,
+R1116,8S95_C,data\raw\casp15\natives_clean\R1116\8S95_C.pdb,1,data\processed\natives\candidates\R1116\8S95_C.pdb,data\processed\natives\candidates\R1116\8S95_C.map.json,157,146,0.9299,0,0.0,0,0,0,ok,,
+R1117,8FZA_A,data\raw\casp15\natives_clean\R1117\8FZA_A.pdb,1,data\processed\natives\candidates\R1117\8FZA_A.pdb,data\processed\natives\candidates\R1117\8FZA_A.map.json,30,29,0.9667,0,0.0,0,3,1,ok,,
+R1117v2,8FZA_A,data\raw\casp15\natives_clean\R1117v2\8FZA_A.pdb,1,data\processed\natives\candidates\R1117v2\8FZA_A.pdb,data\processed\natives\candidates\R1117v2\8FZA_A.map.json,30,29,0.9667,0,0.0,0,3,1,ok,,
+R1126,8TVZ_C,data\raw\casp15\natives_clean\R1126\8TVZ_C.pdb,1,data\processed\natives\candidates\R1126\8TVZ_C.pdb,data\processed\natives\candidates\R1126\8TVZ_C.map.json,363,363,1.0,0,0.0,0,0,0,ok,,
+R1128,8BTZ_A,data\raw\casp15\natives_clean\R1128\8BTZ_A.pdb,1,data\processed\natives\candidates\R1128\8BTZ_A.pdb,data\processed\natives\candidates\R1128\8BTZ_A.map.json,238,238,1.0,0,0.0,0,0,0,ok,,
+R1136,7ZJ4_E,data\raw\casp15\natives_clean\R1136\7ZJ4_E.pdb,1,data\processed\natives\candidates\R1136\7ZJ4_E.pdb,data\processed\natives\candidates\R1136\7ZJ4_E.map.json,374,374,1.0,0,0.0,0,2,0,ok,,
+R1138,7PTK_B,data\raw\casp15\natives_clean\R1138\7PTK_B.pdb,1,data\processed\natives\candidates\R1138\7PTK_B.pdb,data\processed\natives\candidates\R1138\7PTK_B.map.json,720,720,1.0,0,0.0,0,0,0,ok,,longer_than_grnade_max_len_500
+R1149,8UYS_A,data\raw\casp15\natives_clean\R1149\8UYS_A.pdb,1,data\processed\natives\candidates\R1149\8UYS_A.pdb,data\processed\natives\candidates\R1149\8UYS_A.map.json,124,124,1.0,0,0.0,0,0,0,ok,,
+R1156,8UYE_A,data\raw\casp15\natives_clean\R1156\8UYE_A.pdb,1,data\processed\natives\candidates\R1156\8UYE_A.pdb,data\processed\natives\candidates\R1156\8UYE_A.map.json,135,135,1.0,0,0.0,0,0,0,ok,,
+R1189,7YR7_A,data\raw\casp15\natives_clean\R1189\7YR7_A.pdb,1,data\processed\natives\candidates\R1189\7YR7_A.pdb,data\processed\natives\candidates\R1189\7YR7_A.map.json,118,118,1.0,0,0.0,0,0,0,ok,,
+R1190,7YR6_A,data\raw\casp15\natives_clean\R1190\7YR6_A.pdb,1,data\processed\natives\candidates\R1190\7YR6_A.pdb,data\processed\natives\candidates\R1190\7YR6_A.map.json,118,118,1.0,0,0.0,0,0,0,ok,,
+RT1189,7YR7_A,data\raw\casp15\natives_clean\RT1189\7YR7_A.pdb,1,data\processed\natives\candidates\RT1189\7YR7_A.pdb,data\processed\natives\candidates\RT1189\7YR7_A.map.json,118,118,1.0,0,0.0,0,0,0,ok,,
+RT1190,7YR6_A,data\raw\casp15\natives_clean\RT1190\7YR6_A.pdb,1,data\processed\natives\candidates\RT1190\7YR6_A.pdb,data\processed\natives\candidates\RT1190\7YR6_A.map.json,118,118,1.0,0,0.0,0,0,0,ok,,
